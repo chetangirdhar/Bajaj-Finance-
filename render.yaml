@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bfhl-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OFFICIAL_EMAIL
+        sync: false
+    healthCheckPath: /health
